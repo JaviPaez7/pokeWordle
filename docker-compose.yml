@@ -1,0 +1,19 @@
+# Deploy on the VPS (/opt/pokeWordle). Image is built in GitHub Actions → GHCR.
+# Traefik routing is via these Docker labels (NOT traefik-dynamic.yml).
+services:
+  web:
+    image: ghcr.io/javipaez7/pokewordle:latest
+    pull_policy: always
+    restart: unless-stopped
+    mem_limit: 512m
+    env_file:
+      - /opt/secrets/shared.env
+      - .env.local
+    ports:
+      - '172.17.0.1:3001:3000'
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pokewordle.rule=Host(`pokewordle.javistudio.dev`)"
+      - "traefik.http.routers.pokewordle.entrypoints=websecure"
+      - "traefik.http.routers.pokewordle.tls.certresolver=le"
+      - "traefik.http.services.pokewordle.loadbalancer.server.port=3000"

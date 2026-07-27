@@ -113,48 +113,46 @@ export function AudioGame({ correctPokemon, pokemonList }: AudioGameProps) {
               height={160}
               className="drop-shadow-2xl"
             />
-            <span className="font-headline text-2xl font-bold text-white capitalize">{correctPokemon.name}</span>
+            <span className="font-headline text-2xl font-bold capitalize text-[hsl(var(--poke-ink))]">{correctPokemon.name}</span>
           </div>
         ) : (
-          <div className="w-36 h-36 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
-            <Volume2 className="w-16 h-16 text-white/20" />
+          <div className="flex h-36 w-36 items-center justify-center rounded-2xl border-2 border-[hsl(var(--poke-ink)/0.1)] bg-[hsl(var(--poke-soft))]">
+            <Volume2 className="h-16 w-16 text-[hsl(var(--poke-ink)/0.25)]" />
           </div>
         )}
       </div>
 
-      {/* Play Button with sound wave animation */}
       <div className="relative flex items-center justify-center">
         {isPlaying && (
           <>
-            <div className="absolute w-32 h-32 rounded-full border-2 border-emerald-400/40 animate-ping" />
-            <div className="absolute w-24 h-24 rounded-full border-2 border-emerald-400/60 animate-ping [animation-delay:150ms]" />
+            <div className="absolute h-32 w-32 animate-ping rounded-2xl border-2 border-[hsl(var(--poke-yellow)/0.5)]" />
+            <div className="absolute h-24 w-24 animate-ping rounded-2xl border-2 border-[hsl(var(--poke-yellow)/0.7)] [animation-delay:150ms]" />
           </>
         )}
         <Button
           onClick={handlePlay}
           disabled={isPlaying}
           className={cn(
-            "w-20 h-20 rounded-full text-white font-bold transition-all duration-300 shadow-2xl",
+            "h-20 w-20 rounded-2xl font-bold text-[hsl(var(--poke-ink))] transition-transform duration-200",
             isPlaying
-              ? "bg-emerald-600 scale-110 shadow-[0_0_30px_rgba(16,185,129,0.5)]"
-              : "bg-emerald-500 hover:bg-emerald-400 hover:scale-110 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_35px_rgba(16,185,129,0.5)]"
+              ? "scale-105 bg-[hsl(var(--poke-yellow))]"
+              : "poke-btn-primary hover:scale-105 active:scale-95"
           )}
           aria-label="Reproducir grito del Pokémon"
         >
-          <Play className="w-8 h-8 fill-white" />
+          <Play className="h-8 w-8 fill-[hsl(var(--poke-ink))]" />
         </Button>
       </div>
 
       {playCount > 0 && (
-        <p className="text-white/40 text-xs">
+        <p className="text-xs font-semibold text-[hsl(var(--poke-ink)/0.5)]">
           Reproducido {playCount} {playCount === 1 ? "vez" : "veces"}
         </p>
       )}
 
-      {/* Attempts log */}
       {attempts.length > 0 && (
         <div className="w-full max-w-xs space-y-2">
-          <p className="text-white/50 text-xs uppercase tracking-wider text-center">Intentos</p>
+          <p className="text-center font-headline text-xs uppercase tracking-wider text-[hsl(var(--poke-ink)/0.5)]">Intentos</p>
           <div className="space-y-1">
             {attempts.map((a, i) => {
               const isCorrect = a.toLowerCase() === correctPokemon.name.toLowerCase();
@@ -162,14 +160,14 @@ export function AudioGame({ correctPokemon, pokemonList }: AudioGameProps) {
                 <div
                   key={i}
                   className={cn(
-                    "flex items-center justify-between px-4 py-2 rounded-xl text-sm font-semibold",
+                    "flex items-center justify-between rounded-xl px-4 py-2 text-sm font-semibold",
                     isCorrect
-                      ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-300"
-                      : "bg-rose-500/10 border border-rose-500/20 text-rose-300"
+                      ? "border-2 border-emerald-500/30 bg-emerald-50 text-emerald-700"
+                      : "border-2 border-rose-500/20 bg-rose-50 text-rose-700"
                   )}
                 >
                   <span className="capitalize">{a}</span>
-                  {isCorrect ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
+                  {isCorrect ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
                 </div>
               );
             })}
@@ -177,7 +175,6 @@ export function AudioGame({ correctPokemon, pokemonList }: AudioGameProps) {
         </div>
       )}
 
-      {/* Input / Game End */}
       {status === "playing" && (
         <div className="w-full space-y-3">
           <GuessInput pokemonList={pokemonList} onSubmit={handleGuess} disabled={false} />
@@ -186,9 +183,9 @@ export function AudioGame({ correctPokemon, pokemonList }: AudioGameProps) {
               <Button
                 variant="ghost"
                 onClick={handleGiveUp}
-                className="text-white/40 hover:text-white/70 text-xs"
+                className="text-xs text-[hsl(var(--poke-ink)/0.5)] hover:text-[hsl(var(--poke-ink))]"
               >
-                <RotateCcw className="w-3 h-3 mr-1" /> Rendirse y ver la respuesta
+                <RotateCcw className="mr-1 h-3 w-3" /> Rendirse y ver la respuesta
               </Button>
             </div>
           )}
@@ -196,16 +193,20 @@ export function AudioGame({ correctPokemon, pokemonList }: AudioGameProps) {
       )}
 
       {status === "won" && (
-        <div className="w-full bg-emerald-500/20 border border-emerald-500/40 rounded-2xl p-4 text-center space-y-1">
-          <p className="text-emerald-300 font-bold text-lg">¡Lo adivinaste en {attempts.length} {attempts.length === 1 ? "intento" : "intentos"}! 🏆</p>
-          <p className="text-white/60 text-sm">Vuelve mañana por un nuevo reto.</p>
+        <div className="w-full space-y-1 rounded-2xl border-2 border-emerald-500/25 bg-emerald-50 p-4 text-center">
+          <p className="font-headline text-lg font-bold text-emerald-700">
+            ¡Lo adivinaste en {attempts.length} {attempts.length === 1 ? "intento" : "intentos"}!
+          </p>
+          <p className="text-sm font-semibold text-[hsl(var(--poke-ink)/0.65)]">Vuelve mañana por un nuevo reto.</p>
         </div>
       )}
 
       {status === "given_up" && (
-        <div className="w-full bg-rose-500/20 border border-rose-500/40 rounded-2xl p-4 text-center space-y-1">
-          <p className="text-rose-300 font-bold text-lg">Te has rendido 😔</p>
-          <p className="text-white/60 text-sm">Era <span className="font-bold text-white">{correctPokemon.name}</span>. Vuelve mañana.</p>
+        <div className="w-full space-y-1 rounded-2xl border-2 border-rose-500/25 bg-rose-50 p-4 text-center">
+          <p className="font-headline text-lg font-bold text-rose-700">Te has rendido</p>
+          <p className="text-sm font-semibold text-[hsl(var(--poke-ink)/0.65)]">
+            Era <span className="font-extrabold text-[hsl(var(--poke-ink))]">{correctPokemon.name}</span>. Vuelve mañana.
+          </p>
         </div>
       )}
     </div>

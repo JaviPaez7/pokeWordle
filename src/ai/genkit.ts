@@ -1,7 +1,6 @@
-import {genkit} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
-
-export const ai = genkit({
-  plugins: [googleAI({ apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENAI_API_KEY || process.env.GOOGLE_API_KEY })],
-  model: 'googleai/gemini-2.0-flash',
-});
+/**
+ * Genkit/Google AI ya no se usa para el Prof. Oak.
+ * Las pistas van por OpenRouter (modelo gratis openrouter/free).
+ * Se deja este archivo por si se reutiliza en scripts genkit:* locales.
+ */
+export {};

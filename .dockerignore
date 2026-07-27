@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.github
+.idx
+.vercel
+.genkit
+.env
+.env.*
+!.env.example
+*.md
+docs
+scratch
+Dockerfile*
+docker-compose*.yml
+apphosting.yaml
+.modified

@@ -192,13 +192,21 @@ export function PokewordleGame({ correctPokemon, pokemonList, pokemonNameList, i
 
   return (
     <div className="w-full space-y-6">
-      <div className="flex justify-between items-center gap-2">
-        <div className="font-headline text-lg text-white">
-          Adivina el Pokémon de hoy. ¡Intentos ilimitados!
+      <div className="flex items-center justify-between gap-3">
+        <div className="font-headline text-base font-semibold text-[hsl(var(--poke-ink))] sm:text-lg">
+          {isPractice
+            ? "Adivina el Pokémon. ¡Intentos ilimitados!"
+            : "Adivina el Pokémon de hoy. ¡Intentos ilimitados!"}
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" onClick={() => handleReset()} aria-label="Reiniciar juego">
-            <RefreshCw className="h-6 w-6 text-white" />
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => handleReset()}
+            aria-label="Reiniciar juego"
+            className="rounded-xl text-[hsl(var(--poke-ink))] hover:bg-[hsl(var(--poke-soft))]"
+          >
+            <RefreshCw className="h-5 w-5" />
           </Button>
           <PokedexModal />
           <StatsModal />
@@ -216,35 +224,34 @@ export function PokewordleGame({ correctPokemon, pokemonList, pokemonNameList, i
             disabled={isPending || state.status !== 'playing'}
           />
           
-          <div className="flex flex-col items-center gap-3 mt-4">
+          <div className="mt-4 flex flex-col items-center gap-3">
             {!hint && (
               <Button 
-                variant="outline" 
                 onClick={handleHintClick} 
                 disabled={isLoadingHint}
-                className="bg-indigo-500/10 text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/20 hover:border-indigo-400 transition-all rounded-full px-6"
+                className="poke-btn-secondary h-11 rounded-xl px-5"
               >
                 {isLoadingHint ? (
                   <Loader className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
-                  <Lightbulb className="mr-2 h-4 w-4" />
+                  <Lightbulb className="mr-2 h-4 w-4 text-[hsl(var(--poke-yellow))]" />
                 )}
                 Preguntar al Prof. Oak
               </Button>
             )}
 
             {hint && (
-              <div className="w-full bg-indigo-900/40 backdrop-blur-md border border-indigo-500/30 rounded-xl p-4 shadow-[0_0_20px_rgba(99,102,241,0.15)] relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
-                <div className="flex gap-3">
-                  <div className="shrink-0 pt-1">
-                    <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-400/50">
-                      <Lightbulb className="h-4 w-4 text-indigo-300" />
-                    </div>
+              <div className="relative w-full overflow-hidden rounded-2xl border-2 border-[hsl(var(--poke-ink)/0.1)] bg-[hsl(48_100%_96%)] p-4">
+                <div className="absolute bottom-0 left-0 top-0 w-1.5 bg-[hsl(var(--poke-yellow))]" />
+                <div className="flex gap-3 pl-2">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--poke-yellow))] text-[hsl(var(--poke-ink))]">
+                    <Lightbulb className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="text-indigo-300 font-bold text-sm mb-1 uppercase tracking-wider">Profesor Oak dice:</h4>
-                    <p className="text-white/90 text-sm italic">{hint}</p>
+                    <h4 className="mb-1 font-headline text-sm font-bold uppercase tracking-wide text-[hsl(var(--poke-ink))]">
+                      Profesor Oak dice
+                    </h4>
+                    <p className="text-sm font-semibold italic text-[hsl(var(--poke-ink)/0.85)]">{hint}</p>
                   </div>
                 </div>
               </div>
@@ -254,7 +261,7 @@ export function PokewordleGame({ correctPokemon, pokemonList, pokemonNameList, i
       )}
 
       {state.status !== "playing" && (
-         <Button onClick={() => setResultsModalOpen(true)} className="w-full bg-accent hover:bg-accent/90">
+         <Button onClick={() => setResultsModalOpen(true)} className="poke-btn-primary h-12 w-full rounded-xl">
             Mostrar Resultados
           </Button>
       )}

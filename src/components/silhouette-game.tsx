@@ -94,8 +94,14 @@ export function SilhouetteGame({ correctPokemon, pokemonList }: SilhouetteGamePr
       <div className="flex justify-end w-full gap-2">
          <PokedexModal />
          <StatsModal />
-         <Button variant="ghost" size="icon" onClick={() => handleReset()} aria-label="Reiniciar juego">
-            <RefreshCw className="h-6 w-6 text-white" />
+         <Button
+           variant="ghost"
+           size="icon"
+           onClick={() => handleReset()}
+           aria-label="Reiniciar juego"
+           className="rounded-xl hover:bg-[hsl(var(--poke-soft))]"
+         >
+            <RefreshCw className="h-5 w-5 text-[hsl(var(--poke-ink))]" />
           </Button>
       </div>
       
@@ -110,9 +116,9 @@ export function SilhouetteGame({ correctPokemon, pokemonList }: SilhouetteGamePr
             />
         </div>
       ) : (
-        <div className="text-center p-4 rounded-lg bg-green-500/80 text-white">
-            <h2 className="text-2xl font-bold">¡Has ganado!</h2>
-            <p>El Pokémon era <span className="font-bold">{correctPokemon.name}</span></p>
+        <div className="poke-tile-ok w-full rounded-2xl p-4 text-center">
+            <h2 className="font-headline text-2xl font-bold">¡Has ganado!</h2>
+            <p>El Pokémon era <span className="font-extrabold">{correctPokemon.name}</span></p>
         </div>
       )}
     </div>
