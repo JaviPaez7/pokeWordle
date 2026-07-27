@@ -1,10 +1,10 @@
-node_modules
-.next
 .git
 .github
 .idx
 .vercel
 .genkit
+node_modules
+.next
 .env
 .env.*
 !.env.example
