@@ -14,8 +14,8 @@ export function InstructionsModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <HelpCircle className="h-6 w-6" />
+        <Button variant="ghost" size="icon" className="rounded-xl hover:bg-[hsl(var(--poke-soft))]">
+          <HelpCircle className="h-5 w-5 text-[hsl(var(--poke-ink))]" />
           <span className="sr-only">Instrucciones</span>
         </Button>
       </DialogTrigger>

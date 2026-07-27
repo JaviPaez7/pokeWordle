@@ -86,8 +86,8 @@ export function GuessInput({ pokemonList, onSubmit, disabled }: GuessInputProps)
                       role="combobox"
                       aria-expanded={open}
                       className={cn(
-                        "w-full justify-between h-14 bg-white/[0.05] border-white/10 text-white hover:bg-white/10 hover:text-white transition-all shadow-[0_0_15px_rgba(255,255,255,0.05)] focus:ring-2 focus:ring-emerald-500/50 rounded-xl text-base",
-                        !field.value && "text-white/50"
+                        "h-14 w-full justify-between rounded-xl border-2 border-[hsl(var(--poke-ink)/0.12)] bg-white text-base font-semibold text-[hsl(var(--poke-ink))] transition-all hover:bg-[hsl(var(--poke-soft))] focus:ring-2 focus:ring-[hsl(var(--poke-yellow))]",
+                        !field.value && "text-[hsl(var(--poke-ink)/0.45)]"
                       )}
                       disabled={disabled}
                     >
@@ -96,7 +96,7 @@ export function GuessInput({ pokemonList, onSubmit, disabled }: GuessInputProps)
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
-                <PopoverContent className="w-[--radix-popover-trigger-width] p-0 bg-slate-900/90 backdrop-blur-xl border-white/10 rounded-xl overflow-hidden shadow-2xl">
+                <PopoverContent className="w-[--radix-popover-trigger-width] overflow-hidden rounded-xl border-2 border-[hsl(var(--poke-ink)/0.1)] bg-white p-0 shadow-lg">
                   <Command className="bg-transparent">
                     <CommandInput placeholder="Buscar Pokémon..." />
                     <CommandEmpty>Pokémon no encontrado.</CommandEmpty>

@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import { getDailyPokemon, getYesterdaysPokemon } from '@/lib/daily-pokemon';
 import { POKEMON_LIST_ALL, getPokemonList, POKEMON_NAME_LIST_ALL, getPokemonNameList } from '@/lib/pokemon';
 import { PokewordleGame } from '@/components/pokewordle-game';
-import Image from 'next/image';
+import { GameShell } from '@/components/game-shell';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense } from 'react';
@@ -18,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+
 function HomeContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -61,7 +61,6 @@ function HomeContent() {
     setIsPractice(true);
     const randomIndex = Math.floor(Math.random() * pokemonList.length);
     setCorrectPokemonName(pokemonList[randomIndex].name);
-    // Remove vs parameter if it exists
     if (vsParam) {
         router.push('/');
     }
@@ -78,108 +77,115 @@ function HomeContent() {
   const correctPokemon = pokemonList.find(p => p.name === correctPokemonName);
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-slate-950 p-4 text-foreground selection:bg-emerald-500/30">
-      {/* Dynamic Animated Background Elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px] animate-blob-spin mix-blend-screen" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px] animate-blob-spin-reverse mix-blend-screen" />
-        <div className="absolute top-[40%] left-[50%] w-[30%] h-[30%] rounded-full bg-emerald-500/15 blur-[100px] -translate-x-1/2 animate-float mix-blend-screen" />
-      </div>
-      
-      <div className="z-10 w-full max-w-4xl bg-slate-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 md:p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] ring-1 ring-white/5">
-        <header className="py-8 text-center space-y-4">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-            {vsParam ? "¡Reto Multijugador!" : isPractice ? "Pokewordle Práctica" : "Pokewordle Diario"}
-          </h1>
-          {!vsParam && !isPractice && (
-            <p className="mt-4 text-lg text-white sm:text-xl">
-              El Pokémon de ayer fue: <span className="font-bold text-white">{yesterdaysPokemon}</span>
-            </p>
-          )}
-          <div className="flex flex-wrap gap-3 justify-center pt-2">
-             {!isPractice && !vsParam && (
-               <Button onClick={handlePracticeMode} variant="outline" className="bg-transparent text-white border-white/30 hover:border-white hover:bg-white/10 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                 Jugar Modo Práctica (Infinito)
-               </Button>
-             )}
-             {isPractice && (
-               <>
-                 <Button onClick={handlePracticeMode} variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/50 hover:bg-emerald-500/20 hover:border-emerald-400 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)]">
-                   Siguiente Pokémon
-                 </Button>
-                 <Button onClick={handleExitPractice} variant="ghost" className="text-white/60 hover:text-white hover:bg-white/10 transition-all duration-300">
-                   Volver al modo diario
-                 </Button>
-               </>
-             )}
-             {vsParam && !isPractice && (
-               <Button onClick={handleExitPractice} variant="outline" className="bg-rose-500/10 text-rose-400 border-rose-500/50 hover:bg-rose-500/20 hover:border-rose-400 transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(244,63,94,0.2)] hover:shadow-[0_0_25px_rgba(244,63,94,0.4)]">
-                 Salir del Reto y jugar Diario
-               </Button>
-             )}
-          </div>
-        </header>
-
-        <main>
-          {correctPokemon ? (
-            <PokewordleGame 
-              key={correctPokemon.name}
-              correctPokemon={correctPokemon} 
-              pokemonList={pokemonList} 
-              pokemonNameList={pokemonNameList} 
-              isPractice={isPractice}
-              isVs={!!vsParam}
-            />
-          ) : (
-            <div className="text-center text-white">Cargando Pokémon...</div>
-          )}
-        </main>
-        
-        <div className="w-full max-w-xs mx-auto space-y-2 mt-8">
-            <Label htmlFor="generations" className="text-white">Generaciones</Label>
-            <Select onValueChange={handleGenerationChange} defaultValue={String(generations)}>
-                <SelectTrigger id="generations">
-                    <SelectValue placeholder="Seleccionar generaciones" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="1">Gen 1 (151 Pokémon)</SelectItem>
-                    <SelectItem value="2">Gen 1-2 (251 Pokémon)</SelectItem>
-                    <SelectItem value="3">Gen 1-3 (386 Pokémon)</SelectItem>
-                    <SelectItem value="4">Gen 1-4 (493 Pokémon)</SelectItem>
-                    <SelectItem value="5">Gen 1-5 (649 Pokémon)</SelectItem>
-                    <SelectItem value="6">Gen 1-6 (721 Pokémon)</SelectItem>
-                    <SelectItem value="7">Gen 1-7 (809 Pokémon)</SelectItem>
-                    <SelectItem value="8">Gen 1-8 (905 Pokémon)</SelectItem>
-                    <SelectItem value="9">Gen 1-9 (1025 Pokémon)</SelectItem>
-                </SelectContent>
-            </Select>
-        </div>
-
-
-        <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <Button asChild variant="secondary">
-                <Link href="/silhouette">🔮 Modo Silueta →</Link>
-            </Button>
-            <Button asChild variant="secondary">
-                <Link href="/audio">🔊 Modo Audio →</Link>
-            </Button>
-            <Button asChild variant="secondary">
-                <Link href="/survival">💀 Modo Supervivencia →</Link>
-            </Button>
-        </div>
-      </div>
-      <footer className="w-full p-8 text-center text-neutral-300">
+    <GameShell
+      footer={
         <p>&copy; {new Date().getFullYear()} Pokewordle. ¡Vuelve mañana por un nuevo desafío!</p>
-      </footer>
-    </div>
+      }
+    >
+      <header className="space-y-4 pb-6 text-center">
+        <p className="font-headline text-sm font-semibold uppercase tracking-[0.22em] text-[hsl(var(--poke-red))]">
+          Atrapa la respuesta
+        </p>
+        <h1 className="poke-title animate-title-pop text-4xl sm:text-5xl md:text-6xl">
+          {vsParam ? "¡Reto Multijugador!" : isPractice ? "Pokewordle Práctica" : "Pokewordle"}
+        </h1>
+        {!vsParam && !isPractice && (
+          <p className="text-base font-semibold text-[hsl(var(--poke-ink)/0.75)] sm:text-lg">
+            El Pokémon de ayer fue:{" "}
+            <span className="font-extrabold text-[hsl(var(--poke-red))]">{yesterdaysPokemon}</span>
+          </p>
+        )}
+        <div className="flex flex-wrap justify-center gap-3 pt-1">
+          {!isPractice && !vsParam && (
+            <Button onClick={handlePracticeMode} className="poke-btn-primary h-11 rounded-xl px-5">
+              Modo Práctica
+            </Button>
+          )}
+          {isPractice && (
+            <>
+              <Button onClick={handlePracticeMode} className="poke-btn-primary h-11 rounded-xl px-5">
+                Siguiente Pokémon
+              </Button>
+              <Button onClick={handleExitPractice} className="poke-btn-secondary h-11 rounded-xl px-5">
+                Volver al modo diario
+              </Button>
+            </>
+          )}
+          {vsParam && !isPractice && (
+            <Button onClick={handleExitPractice} className="poke-btn-accent h-11 rounded-xl px-5">
+              Salir del reto y jugar Diario
+            </Button>
+          )}
+        </div>
+      </header>
+
+      <main>
+        {correctPokemon ? (
+          <PokewordleGame 
+            key={correctPokemon.name}
+            correctPokemon={correctPokemon} 
+            pokemonList={pokemonList} 
+            pokemonNameList={pokemonNameList} 
+            isPractice={isPractice}
+            isVs={!!vsParam}
+          />
+        ) : (
+          <div className="py-10 text-center font-headline text-lg text-[hsl(var(--poke-ink)/0.6)]">
+            Cargando Pokémon...
+          </div>
+        )}
+      </main>
+      
+      <div className="mx-auto mt-8 w-full max-w-xs space-y-2">
+        <Label htmlFor="generations" className="font-headline text-[hsl(var(--poke-ink))]">
+          Generaciones
+        </Label>
+        <Select onValueChange={handleGenerationChange} defaultValue={String(generations)}>
+          <SelectTrigger
+            id="generations"
+            className="h-11 rounded-xl border-2 border-[hsl(var(--poke-ink)/0.12)] bg-[hsl(var(--poke-soft))] font-semibold"
+          >
+            <SelectValue placeholder="Seleccionar generaciones" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="1">Gen 1 (151 Pokémon)</SelectItem>
+            <SelectItem value="2">Gen 1-2 (251 Pokémon)</SelectItem>
+            <SelectItem value="3">Gen 1-3 (386 Pokémon)</SelectItem>
+            <SelectItem value="4">Gen 1-4 (493 Pokémon)</SelectItem>
+            <SelectItem value="5">Gen 1-5 (649 Pokémon)</SelectItem>
+            <SelectItem value="6">Gen 1-6 (721 Pokémon)</SelectItem>
+            <SelectItem value="7">Gen 1-7 (809 Pokémon)</SelectItem>
+            <SelectItem value="8">Gen 1-8 (905 Pokémon)</SelectItem>
+            <SelectItem value="9">Gen 1-9 (1025 Pokémon)</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        <Button asChild className="poke-btn-secondary h-12 rounded-xl">
+          <Link href="/silhouette">Modo Silueta</Link>
+        </Button>
+        <Button asChild className="poke-btn-secondary h-12 rounded-xl">
+          <Link href="/audio">Modo Audio</Link>
+        </Button>
+        <Button asChild className="poke-btn-secondary h-12 rounded-xl">
+          <Link href="/survival">Modo Supervivencia</Link>
+        </Button>
+      </div>
+    </GameShell>
   );
 }
 
 export default function Home() {
-    return (
-        <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">Cargando...</div>}>
-            <HomeContent />
-        </Suspense>
-    );
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[hsl(199_70%_78%)] font-headline text-xl text-[hsl(var(--poke-ink))]">
+          Cargando...
+        </div>
+      }
+    >
+      <HomeContent />
+    </Suspense>
+  );
 }
-

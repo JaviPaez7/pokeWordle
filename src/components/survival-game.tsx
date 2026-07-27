@@ -138,67 +138,63 @@ export function SurvivalGame({ initialPokemon, pokemonList }: SurvivalGameProps)
     <div className="w-full space-y-6">
       {showConfetti && <Confetti width={width} height={height} recycle={false} numberOfPieces={150} />}
 
-      {/* Header: Lives + Streak */}
-      <div className="flex justify-between items-center px-2">
+      <div className="flex items-center justify-between px-2">
         <div className="flex items-center gap-1.5">
           {livesArray.map((_, i) => (
-            <div key={i} className={cn("transition-all duration-300", i < lives ? "text-rose-400 scale-110" : "text-white/20")}>
-              {i < lives ? <Heart className="w-6 h-6 fill-rose-400" /> : <HeartCrack className="w-6 h-6" />}
+            <div key={i} className={cn("transition-all duration-300", i < lives ? "scale-110 text-rose-500" : "text-[hsl(var(--poke-ink)/0.2)]")}>
+              {i < lives ? <Heart className="h-6 w-6 fill-rose-500" /> : <HeartCrack className="h-6 w-6" />}
             </div>
           ))}
         </div>
         <div className="text-right">
-          <div className="text-white font-bold text-lg">🔥 {streak}</div>
-          <div className="text-white/40 text-xs">Mejor: {bestStreak}</div>
+          <div className="font-headline text-lg font-bold text-[hsl(var(--poke-ink))]">Racha {streak}</div>
+          <div className="text-xs font-semibold text-[hsl(var(--poke-ink)/0.5)]">Mejor: {bestStreak}</div>
         </div>
       </div>
 
-      {/* Game Grid */}
       <GuessGrid guesses={guesses} feedback={feedback} />
 
-      {/* Input or Game State */}
       {status === "playing" && !justWon && (
         <GuessInput pokemonList={pokemonList} onSubmit={handleGuess} disabled={false} />
       )}
 
       {justWon && status === "playing" && (
         <div className="flex flex-col items-center gap-4">
-          <div className="bg-emerald-500/20 border border-emerald-500/40 rounded-2xl p-4 text-center w-full">
-            <p className="text-emerald-300 font-bold">¡Era <span className="text-white">{currentPokemon.name}</span>! Racha actual: 🔥 {streak}</p>
+          <div className="w-full rounded-2xl border-2 border-emerald-500/25 bg-emerald-50 p-4 text-center">
+            <p className="font-bold text-emerald-700">
+              ¡Era <span className="font-extrabold text-[hsl(var(--poke-ink))]">{currentPokemon.name}</span>! Racha actual: {streak}
+            </p>
           </div>
-          <Button
-            onClick={handleNextPokemon}
-            className="bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-full px-8 h-12 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] transition-all hover:scale-105 active:scale-95"
-          >
-            Siguiente Pokémon →
+          <Button onClick={handleNextPokemon} className="poke-btn-primary h-12 rounded-xl px-8">
+            Siguiente Pokémon
           </Button>
         </div>
       )}
 
       {status === "game_over" && (
         <div className="flex flex-col items-center gap-4">
-          <div className="bg-rose-500/20 border border-rose-500/40 rounded-2xl p-5 text-center w-full space-y-2">
-            <p className="text-rose-300 font-bold text-xl">💀 Game Over</p>
-            <p className="text-white/70 text-sm">El Pokémon era: <span className="text-white font-bold">{currentPokemon.name}</span></p>
+          <div className="w-full space-y-2 rounded-2xl border-2 border-rose-500/25 bg-rose-50 p-5 text-center">
+            <p className="font-headline text-xl font-bold text-rose-700">Game Over</p>
+            <p className="text-sm font-semibold text-[hsl(var(--poke-ink)/0.7)]">
+              El Pokémon era: <span className="font-extrabold text-[hsl(var(--poke-ink))]">{currentPokemon.name}</span>
+            </p>
             <div className="flex justify-center gap-2 pt-1">
               <Image
                 src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${currentPokemon.id}.png`}
                 alt={currentPokemon.name}
                 width={80}
                 height={80}
-                className="drop-shadow-lg"
               />
             </div>
-            <p className="text-white/50 text-sm">Racha final: <span className="text-amber-400 font-bold text-lg">{streak}</span></p>
+            <p className="text-sm font-semibold text-[hsl(var(--poke-ink)/0.55)]">
+              Racha final: <span className="font-headline text-lg font-bold text-[hsl(var(--poke-red))]">{streak}</span>
+            </p>
             {streak >= bestStreak && streak > 0 && (
-              <p className="text-amber-300 text-xs font-bold">¡Nuevo récord personal! 🏆</p>
+              <p className="text-xs font-bold text-[hsl(var(--poke-red))]">¡Nuevo récord personal!</p>
             )}
           </div>
-          <Button
-            onClick={handleRestart}
-            className="bg-rose-500 hover:bg-rose-400 text-white font-bold rounded-full px-8 h-12 shadow-[0_0_20px_rgba(244,63,94,0.4)] transition-all hover:scale-105 active:scale-95"
-          >
-            <RefreshCw className="w-4 h-4 mr-2" />
+          <Button onClick={handleRestart} className="poke-btn-accent h-12 rounded-xl px-8">
+            <RefreshCw className="mr-2 h-4 w-4" />
             Intentar de nuevo
           </Button>
         </div>

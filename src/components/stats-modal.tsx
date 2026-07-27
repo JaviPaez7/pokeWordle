@@ -26,8 +26,13 @@ export function StatsModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Ver Estadísticas">
-          <BarChart2 className="h-6 w-6 text-white" />
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Ver Estadísticas"
+          className="rounded-xl hover:bg-[hsl(var(--poke-soft))]"
+        >
+          <BarChart2 className="h-5 w-5 text-[hsl(var(--poke-ink))]" />
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px]">
