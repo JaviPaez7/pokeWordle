@@ -1,8 +1,9 @@
 # Deploy on the VPS (/opt/pokeWordle). Image is built in GitHub Actions → GHCR.
 # Traefik routing is via these Docker labels (NOT traefik-dynamic.yml).
+# IMAGE_TAG lo fija deploy-app.sh (sha corto o latest).
 services:
   web:
-    image: ghcr.io/javipaez7/pokewordle:latest
+    image: ghcr.io/javipaez7/pokewordle:${IMAGE_TAG:-latest}
     pull_policy: always
     restart: unless-stopped
     mem_limit: 512m
