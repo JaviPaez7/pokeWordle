@@ -95,6 +95,7 @@ export function PokewordleGame({ correctPokemon, pokemonList, pokemonNameList, i
       correctPokemon: correctPokemon,
     };
     setState(newState);
+    setHint(null);
     localStorage.removeItem(storageKey);
     if (showToast) {
       toast({
@@ -110,18 +111,37 @@ export function PokewordleGame({ correctPokemon, pokemonList, pokemonNameList, i
   };
 
   const handleHintClick = async () => {
-    setIsLoadingHint(true);
-    const result = await getPokemonHintAction(correctPokemon.name);
-    if ('error' in result) {
+    if (!correctPokemon?.name) {
       toast({
-        title: "Error al obtener la pista",
-        description: result.error,
+        title: "Espera un momento",
+        description: "El Pokémon del día aún se está cargando.",
         variant: "destructive",
       });
-    } else {
-      setHint(result.hint);
+      return;
     }
-    setIsLoadingHint(false);
+
+    setIsLoadingHint(true);
+    try {
+      const result = await getPokemonHintAction(correctPokemon.name);
+      if ('error' in result) {
+        toast({
+          title: "Error al obtener la pista",
+          description: result.error,
+          variant: "destructive",
+        });
+      } else {
+        setHint(result.hint);
+      }
+    } catch (error) {
+      console.error("Oak hint client error:", error);
+      toast({
+        title: "Error al obtener la pista",
+        description: "El Profesor Oak no responde. Inténtalo de nuevo en unos segundos.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoadingHint(false);
+    }
   };
 
 
