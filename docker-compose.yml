@@ -12,9 +12,17 @@ services:
       - .env.local
     ports:
       - '172.17.0.1:3001:3000'
+    networks:
+      - default
+      - public-edge
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=public-edge"
       - "traefik.http.routers.pokewordle.rule=Host(`pokewordle.javistudio.dev`)"
       - "traefik.http.routers.pokewordle.entrypoints=websecure"
       - "traefik.http.routers.pokewordle.tls.certresolver=le"
       - "traefik.http.services.pokewordle.loadbalancer.server.port=3000"
+
+networks:
+  public-edge:
+    external: true
