@@ -41,12 +41,12 @@ const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b border-white/10 px-3" cmdk-input-wrapper="">
-    <Search className="mr-2 h-5 w-5 shrink-0 text-white/50" />
+  <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
+    <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
-        "flex h-12 w-full rounded-md bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -117,7 +117,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-lg px-2 py-2.5 text-sm outline-none transition-colors aria-selected:bg-white/10 aria-selected:text-white data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 text-white/80",
+      "relative flex cursor-default select-none items-center rounded-lg px-2 py-2.5 text-sm outline-none transition-colors aria-selected:bg-[hsl(var(--poke-soft))] aria-selected:text-[hsl(var(--poke-ink))] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 text-[hsl(var(--poke-ink))]",
       className
     )}
     {...props}
