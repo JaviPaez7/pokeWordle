@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Pokewordle Daily',
-  description: 'A daily Pokémon guessing game.',
+  title: 'Pokewordle',
+  description: 'Adivina el Pokémon de hoy. Juego diario al estilo Wordle.',
 };
 
 export default function RootLayout({
