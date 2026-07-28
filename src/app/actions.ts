@@ -1,10 +1,10 @@
 "use server";
 
-import type { PokemonData } from '@/lib/pokemon-data';
 import { POKEMON_DATA } from '@/lib/pokemon-data';
 import { comparePokemon } from '@/lib/comparison';
 import type { ValidatePokemonGuessOutput } from '@/lib/types';
 import { generateWithOpenRouter } from '@/lib/openrouter';
+import { buildLocalOakHint } from '@/lib/oak-hint';
 
 
 export async function submitGuessAction(
@@ -44,6 +44,10 @@ export async function submitGuessAction(
 }
 
 export async function getPokemonHintAction(pokemonName: string): Promise<{ hint: string } | { error: string }> {
+  if (!pokemonName?.trim()) {
+    return { error: "Aún no hay un Pokémon cargado. Recarga la página." };
+  }
+
   try {
     const hint = await generateWithOpenRouter(
       `Eres el Profesor Oak del mundo Pokémon. Estoy jugando a adivinar un Pokémon y estoy atascado. El Pokémon correcto es: ${pokemonName}. 
@@ -52,7 +56,8 @@ export async function getPokemonHintAction(pokemonName: string): Promise<{ hint:
     );
     return { hint };
   } catch (error) {
-    console.error("Error in getPokemonHintAction:", error);
-    return { error: "El sistema del Profesor Oak está fallando. Inténtalo más tarde." };
+    console.error("Error in getPokemonHintAction (using local fallback):", error);
+    // OpenRouter free models are flaky; never leave the player without a hint.
+    return { hint: buildLocalOakHint(pokemonName) };
   }
 }
