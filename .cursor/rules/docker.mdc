@@ -1,0 +1,13 @@
+---
+description: Docker, Traefik y GHCR de Pokewordle
+globs: Dockerfile*,docker-compose*,.github/workflows/**/*,apphosting.yaml
+alwaysApply: false
+---
+
+# Docker y deploy
+
+- Imagen `ghcr.io/javipaez7/pokewordle` (standalone). Host `pokewordle.javistudio.dev`.
+- VPS: `/opt/pokeWordle`. Bind tipico `172.17.0.1:3001→3000`. Red `public-edge`.
+- CI: push `main` → GHCR → SSH `pokeWordle <sha>`.
+- `apphosting.yaml` / restos Vercel = legado; no usarlos como camino de prod.
+- Secrets en compose/`shared.env` — no en la imagen.
