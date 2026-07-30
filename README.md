@@ -1,69 +1,56 @@
 # Pokewordle Daily
 
-Welcome to Pokewordle Daily, a fun and challenging Pokémon guessing game for fans of all ages! Test your Pokémon knowledge with two exciting game modes.
+Juego diario de adivinar Pokémon. Dos modos, generaciones seleccionables y resultados compartibles.
 
-## 🖼️ Vista Previa
+**Producción:** [pokewordle.javistudio.dev](https://pokewordle.javistudio.dev)
 
-![Pokewordle Daily Screenshot](public/pokewor.png)
+![Pokewordle Daily](public/pokewor.png)
 
-## ✨ Features
+## Características
 
--   **Two Game Modes**: Choose between Classic and Silhouette modes for different kinds of challenges.
--   **Daily Pokémon**: A new mystery Pokémon is selected every day for each game mode.
--   **Generation Selector**: Customize your game by choosing to play with Pokémon from Generations 1, 1-2, or 1-3.
--   **Unlimited Guesses**: Take your time and use the feedback to find the correct Pokémon without pressure.
--   **Shareable Results**: Share your victories with friends and challenge them to beat your score.
--   **Sleek, Responsive UI**: Play on any device, desktop or mobile.
+- **Modo clásico** — pistas por tipo, hábitat, evolución, altura y peso
+- **Silueta** — ¿quién es ese Pokémon?
+- Pokémon del día por modo
+- Selector de generaciones (1 · 1–2 · 1–3)
+- Intentos ilimitados y resultados para compartir
+- UI responsive (móvil y escritorio)
 
-## 🎮 Game Modes
+### Pistas del modo clásico
 
-### Classic Mode
+| Color | Significado |
+|-------|-------------|
+| Verde | Coincidencia exacta |
+| Amarillo | Parcial (p. ej. tipo correcto, slot incorrecto) |
+| Rojo | Sin coincidencia |
 
-Guess the mystery Pokémon with unlimited attempts. After each guess, you'll get feedback on several attributes:
+## Stack
 
--   **Type 1 & Type 2**: Correct type and position.
--   **Habitat**: The Pokémon's natural environment.
--   **Evolution Stage**: The stage in the Pokémon's evolutionary line.
--   **Height & Weight**: How close your guess is to the correct size.
+| Capa | Tecnología |
+|------|------------|
+| App | Next.js · TypeScript |
+| UI | Tailwind CSS · shadcn/ui |
+| Infra | Docker · Traefik · GHCR |
 
-Use the color-coded clues to narrow down the possibilities:
--   **🟩 Green**: A perfect match!
--   **🟨 Yellow**: Partially correct (e.g., correct type, but in the wrong slot).
--   **🟥 Red**: Not a match.
+## Arranque local
 
-### Silhouette Mode (¿Quién es ese Pokémon?)
+```bash
+git clone https://github.com/JaviPaez7/pokeWordle.git
+cd pokeWordle
+npm install
+npm run dev                   # http://localhost:3000
+```
 
-A true classic! Guess the Pokémon based only on its silhouette. It's a test of your visual recognition skills. Once you guess correctly, the Pokémon is revealed!
+```bash
+npm run build
+npm start
+npm run lint
+npm run typecheck
+```
 
-## 🛠️ Tech Stack
+## Despliegue
 
--   **Framework**: [Next.js](https://nextjs.org/)
--   **Language**: [TypeScript](https://www.typescriptlang.org/)
--   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
--   **UI Components**: [Shadcn/ui](https://ui.shadcn.com/)
-
-## 🚀 Getting Started
-
-To run this project locally, follow these steps:
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/pokewordle-daily.git
-    cd pokewordle-daily
-    ```
-
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-
-4.  Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+Imagen `ghcr.io/javipaez7/pokewordle` + Compose con Traefik en `pokewordle.javistudio.dev`. CI en GitHub Actions.
 
 ---
 
-¡Good luck, trainer!
+¡Buena suerte, entrenador!

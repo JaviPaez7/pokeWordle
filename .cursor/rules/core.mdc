@@ -1,0 +1,14 @@
+---
+description: Estándares core de Pokewordle (Next, español, UI)
+alwaysApply: true
+---
+
+# Core
+
+- Next.js 15 App Router. Dev en puerto **9002**. UI en **español**.
+- Tailwind + shadcn; mantener look poke (CSS vars / tema oscuro del juego).
+- `"use client"` solo para DOM/estado/efectos.
+- i18n: `src/lib/translations.ts` + copy inline en ES — no añadir i18n framework sin pedirlo.
+- Tipado estricto; sin `console.log` de debug en commits.
+- No auto-commit/push. No reintroducir Vercel como hosting de prod.
+- Este archivo sustituye a `RULES.md` en caso de conflicto.

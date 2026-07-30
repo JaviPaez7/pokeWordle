@@ -1,0 +1,13 @@
+---
+description: Modos de juego, datos diarios y storage de Pokewordle
+globs: src/lib/**/*,src/app/**/*,src/components/**/*
+alwaysApply: false
+---
+
+# Juego y datos
+
+- Daily seeds: `src/lib/daily-pokemon.ts`. Catálogo: `pokemon-data.ts`.
+- Modos: classic `/`, silhouette, audio, survival — no rompas contratos de localStorage existentes.
+- Gens: clave `pokewordle-generations`. Survival best en localStorage.
+- Hints: OpenRouter + fallback Oak; Genkit en `src/ai/` es stub — no depender de él.
+- Sprites remotos (GitHub raw); fallbacks si fallan.

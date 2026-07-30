@@ -1,21 +1,18 @@
 # Reglas de Desarrollo Asistido por IA (PokeWordle)
 
-Este archivo establece las directrices de desarrollo para asegurar la consistencia, calidad y agilidad del proyecto.
+> **Obsoleto como fuente principal.** Usa [`AGENTS.md`](./AGENTS.md) y `.cursor/rules/`. Este archivo se conserva por historial.
 
-## 1. Automatización de Control de Versiones
-- **Auto-Commit**: La IA tiene permiso explícito para realizar `git add .`, `git commit` y `git push` automáticamente después de implementar funcionalidades completas o correcciones significativas.
-- **Mensajes de Commit**: Utilizar el formato Conventional Commits (`feat:`, `fix:`, `refactor:`, `chore:`, `style:`).
+## Resumen (aún válido)
 
-## 2. Desarrollo Frontend (Next.js & React)
-- **Componentes**: Utilizar componentes funcionales y Server/Client Components de Next.js 15 de manera adecuada (`"use client"` solo cuando sea necesario interactuar con el DOM, estado o efectos).
-- **Estilos**: Preferir Tailwind CSS para todos los estilos. Mantener coherencia visual utilizando la paleta de colores existente (bg-slate-950, temas oscuros, etc.).
-- **Diseño Dinámico**: Siempre que se añadan nuevos elementos, incluir feedback visual (hover states, micro-animaciones) para mantener el "look and feel" premium del juego.
+- Conventional Commits (`feat:`, `fix:`, …) cuando el usuario pida commit
+- Componentes funcionales; `"use client"` solo si hace falta
+- Tailwind + paleta del juego; feedback visual en UI nueva
+- TypeScript estricto; sin `console.log` innecesarios en commit
+- UI en español (`src/lib/translations.ts`)
+- Verificar con `npm run dev` tras cambios complejos
 
-## 3. Lógica y Datos
-- **TypeScript**: Tipado estricto. Evitar el uso de `any` a menos que sea absolutamente inevitable.
-- **Limpieza de Código**: Eliminar logs de consola (`console.log`) innecesarios antes de realizar un commit.
-- **Multilenguaje/Localización**: Mantener el contenido visible en español para asegurar la coherencia de la experiencia del usuario (como en `src/lib/translations.ts`).
+## Corregido respecto a versiones anteriores
 
-## 4. Flujo de Trabajo
-- Siempre verificar la estabilidad del proyecto (`npm run dev` sin errores) tras cambios complejos antes de dar por finalizada la tarea.
-- Si se añaden dependencias, asegurar que estén listadas en `package.json` y que sean compatibles con el entorno de despliegue en Vercel.
+- Prod: **Docker / GHCR / Traefik** en `pokewordle.javistudio.dev` — **no Vercel**
+- Dev: puerto **9002**
+- **No** auto `git push` — solo con confirmación del usuario
