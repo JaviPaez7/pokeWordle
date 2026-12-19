@@ -1,6 +1,6 @@
 # Pokewordle Daily
 
-Juego diario de adivinar Pokémon (español). Prod: [pokewordle.javistudio.dev](https://pokewordle.javistudio.dev).
+Juego diario de adivinar Pokémon (español). Apartado de producción (comprobado el 2026-12-19): sin contenedor en la VPS, fuera de la lista de `deploy-app.sh`, y Traefik redirige `pokewordle.javistudio.dev` a javistudio.dev.
 
 `RULES.md` es legado; este archivo manda. Deploy = Docker/GHCR/Traefik (**no Vercel**).
 
@@ -39,8 +39,7 @@ Sin framework: UI `lang="es"`. Labels en `src/lib/translations.ts`. Strings nuev
 ## No negociables
 
 1. Deploy solo Docker/GHCR — no reintroducir Vercel como prod.
-2. `"use client"` solo cuando haga falta; Tailwind + paleta poke existente.
-3. Tipado estricto; sin `any` de relleno; quitar `console.log` antes de commit.
-4. Commits: Conventional Commits **solo si el usuario lo pide** (no auto-push).
-5. Verificar con `npm run dev` tras cambios complejos.
-6. Secrets: OpenRouter vía env / `/opt/secrets/shared.env` — no committear.
+2. Tailwind + paleta poke existente.
+3. Commits y push a `main` sin pedir confirmación (decisión de Javi, octubre de 2026). Pregunta antes de lo destructivo o irreversible: borrar datos, tocar volúmenes o DNS, reescribir historial.
+4. Verificar con `npm run dev` tras cambios complejos.
+5. Secrets: OpenRouter vía env / `/opt/secrets/shared.env` — no committear.
