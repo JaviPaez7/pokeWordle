@@ -2,7 +2,7 @@
 
 Juego diario de adivinar Pokémon. Dos modos, generaciones seleccionables y resultados compartibles.
 
-**Producción:** [pokewordle.javistudio.dev](https://pokewordle.javistudio.dev)
+**Estado:** proyecto en pausa desde diciembre de 2026, sin demo en línea. Se puede levantar en local con los pasos de abajo.
 
 ![Pokewordle Daily](public/pokewor.png)
 
@@ -49,7 +49,7 @@ npm run typecheck
 
 ## Despliegue
 
-Imagen `ghcr.io/javipaez7/pokewordle` + Compose con Traefik en `pokewordle.javistudio.dev`. CI en GitHub Actions.
+Imagen `ghcr.io/javipaez7/pokewordle` + Compose con Traefik. CI en GitHub Actions. Ahora mismo no está desplegado.
 
 ---
 
